@@ -23,8 +23,8 @@ export default function ClientId () {
     });};
 
     useEffect(() => {
-        fetch(`https://cr-mbackend-murex.vercel.app/clients/${id}`)
-        // fetch(`http://localhost:3000/clients/${id}`)
+        // fetch(`https://cr-mbackend-murex.vercel.app/clients/${id}`)
+        fetch(`http://localhost:3000/clients/${id}`)
         .then((res) => res.json())
         .then((data) => {
             setClient(data.data)
@@ -32,12 +32,12 @@ export default function ClientId () {
     }, [id]);
     
     const deleteClient = () => {
-        fetch(`https://cr-mbackend-murex.vercel.app/clients/${id}/delete`, {
-            method:'DELETE'
-        })
-        // fetch(`http://localhost:3000/clients/${id}/delete`, {
+        // fetch(`https://cr-mbackend-murex.vercel.app/clients/${id}/delete`, {
         //     method:'DELETE'
         // })
+        fetch(`http://localhost:3000/clients/${id}/delete`, {
+            method:'DELETE'
+        })
         .then((res) => res.json())
         .then(() => {
             router.push('/clients');
@@ -53,7 +53,11 @@ export default function ClientId () {
                 <h1 className="title">Fiche client</h1>
             </div>
             <div className='p-5 flex flex-col h-screen gap-10'>
-                <p className="s_title">{client.lastname.charAt(0).toUpperCase() + client.lastname.slice(1)} {client.name.charAt(0).toUpperCase() + client.name.slice(1)}</p>  
+                <div className='flex justify-between items-center'>
+                    <p className="s_title">{client.lastname.charAt(0).toUpperCase() + client.lastname.slice(1)} {client.name.charAt(0).toUpperCase() + client.name.slice(1)}</p>  
+                    <p className='border px-2 rounded-full'>{client.cat}</p>
+                </div>
+                
                
                {/* coordonnées clients */}
                 <div className='flex flex-col gap-2'>
